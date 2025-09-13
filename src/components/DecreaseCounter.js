@@ -1,11 +1,22 @@
-import React, { Component } from 'react'
+import { Component } from 'react';
+import { bindActionCreators } from 'redux';
+import { decreaseCounter } from '../redux/actions/CounterActions';
+import { connect } from 'react-redux';
 
-export default class DecreaseCounter extends Component {
-  render() {
-    return (
-      <div>
-        
-      </div>
-    )
-  }
+class DecreaseCounter extends Component {
+    render() {
+        return (
+            <div>
+                <button onClick={() => this.props.actions.decreaseCounter()}>1 azalt</button>
+            </div>
+        );
+    }
 }
+
+function mapDispatchToProps(dispatch) {
+    return {
+        actions: bindActionCreators({ decreaseCounter }, dispatch)
+    };
+}
+
+export default connect(null, mapDispatchToProps)(DecreaseCounter);
